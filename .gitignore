@@ -7,7 +7,6 @@
 !/.github/workflows/auto-approve.yml
 !/pnpm-workspace.yaml
 !/package.json
-!/LICENSE
 !/.npmignore
 /logs
 *.log
@@ -33,6 +32,7 @@ jspm_packages/
 .yarn-integrity
 .cache
 !/.github/workflows/build.yml
+!/.github/workflows/self-mutation.yml
 !/.mergify.yml
 !/.github/workflows/upgrade.yml
 !/biome.jsonc
@@ -50,6 +50,7 @@ jspm_packages/
 .parcel-cache/
 !/.vscode/extensions.json
 !/.vscode/settings.json
+!/LICENSE
 !/Brewfile
 !/mise.toml
 /coverage/

@@ -18,12 +18,12 @@ jobs:
         id: setup_pnpm
         uses: pnpm/action-setup@v6.0.10
         with:
-          version: 11.20.0
+          version: 12.16.1
       - name: Setup Node.js
         id: setup_node_js
         uses: actions/setup-node@v4
         with:
-          node-version: 24.22.2
+          node-version: 26.13.1
       - name: Install Dependencies
         id: install_dependencies
         run: pnpm install --frozen-lockfile

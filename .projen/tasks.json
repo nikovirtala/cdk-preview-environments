@@ -51,17 +51,13 @@
       "name": "clobber",
       "description": "hard resets to HEAD of origin and cleans the local repo",
       "env": {
-        "BRANCH": "$(git branch --show-current)"
+        "BRANCH": "$(git branch --show-current)",
+        "HEAD_COMMIT": "$(git rev-parse --short HEAD)"
       },
       "steps": [
         {
-          "execArgs": [
-            "git",
-            "checkout",
-            "-b",
-            "scratch"
-          ],
-          "name": "save current HEAD in \"scratch\" branch"
+          "exec": "git checkout -B \"scratch-$HEAD_COMMIT\"",
+          "name": "save current HEAD in a \"scratch-<commit>\" branch"
         },
         {
           "exec": "git checkout \"$BRANCH\""
@@ -87,7 +83,7 @@
           "name": "clean all untracked files"
         },
         {
-          "say": "ready to rock! (unpushed commits are under the \"scratch\" branch)"
+          "say": "ready to rock! (unpushed commits are under a \"scratch-<commit>\" branch)"
         }
       ],
       "condition": "git diff --exit-code > /dev/null"
@@ -101,7 +97,7 @@
       "description": "Synthesize project files",
       "steps": [
         {
-          "exec": "tsx --tsconfig test/tsconfig.json .projenrc.ts"
+          "exec": "node .projenrc.ts"
         },
         {
           "spawn": "install:homebrew"
@@ -192,10 +188,16 @@
       "name": "install:homebrew",
       "steps": [
         {
-          "exec": "command -v brew >/dev/null 2>&1 || { NONINTERACTIVE=1 /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\" && eval \"$(/home/linuxbrew/.linuxbrew/bin/brew shellenv 2>/dev/null || /opt/homebrew/bin/brew shellenv 2>/dev/null)\"; }"
+          "say": "Skipping Homebrew: it does not install or run as root",
+          "condition": "[ \"$(id -u)\" = 0 ]"
         },
         {
-          "spawn": "homebrew:bundle"
+          "exec": "command -v brew >/dev/null 2>&1 || { NONINTERACTIVE=1 /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\" && eval \"$(/home/linuxbrew/.linuxbrew/bin/brew shellenv 2>/dev/null || /opt/homebrew/bin/brew shellenv 2>/dev/null)\"; }",
+          "condition": "[ \"$(id -u)\" != 0 ]"
+        },
+        {
+          "spawn": "homebrew:bundle",
+          "condition": "[ \"$(id -u)\" != 0 ]"
         }
       ],
       "shell": [
@@ -299,13 +301,13 @@
           "execArgs": [
             "pnpm",
             "dlx",
-            "npm-check-updates@20",
+            "npm-check-updates@22",
             "--upgrade",
             "--target=minor",
             "--peer",
             "--no-deprecated",
             "--dep=dev,prod,peer,optional",
-            "--filter=@nikovirtala/projen-constructs,esbuild,projen,tsx"
+            "--filter=@nikovirtala/projen-constructs,esbuild,projen"
           ]
         },
         {
@@ -321,7 +323,6 @@
             "aws-cdk",
             "esbuild",
             "projen",
-            "tsx",
             "typescript",
             "vitest",
             "@vitest/coverage-v8",
