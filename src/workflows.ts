@@ -5,6 +5,31 @@ import { type awscdk, Component, github } from "projen";
 const { GithubWorkflow } = github;
 const { JobPermission } = github.workflows;
 
+/**
+ * Condition that is true for every pull request except the nightly dependency upgrade.
+ *
+ * Upgrade pull requests are approved and merged as soon as `build` is green, which is before
+ * a preview has finished deploying. The destroy workflow then deletes the stack while the
+ * deploy job is still creating it, and the deploy job fails. Nobody looks at those previews,
+ * so they are skipped. Deploy and destroy share this condition so they never disagree.
+ *
+ * The branch name is read from the project's upgrade workflow (projen pushes to
+ * `github-actions/<workflow name>`). The head repository check keeps forks from matching.
+ */
+export function previewCondition(project: awscdk.AwsCdkTypeScriptApp): string {
+    const upgradeWorkflow = project.upgradeWorkflow?.workflows[0];
+    if (!upgradeWorkflow) {
+        throw new Error("the project must have the upgrade workflow enabled!");
+    }
+    const upgradeBranch = `github-actions/${upgradeWorkflow.name}`;
+    return [
+        "${{ !(",
+        `github.event.pull_request.head.ref == '${upgradeBranch}'`,
+        " && github.event.pull_request.head.repo.full_name == github.repository",
+        ") }}",
+    ].join("");
+}
+
 export class DeploymentWorkflow extends Component {
     constructor(project: awscdk.AwsCdkTypeScriptApp) {
         super(project);
@@ -22,6 +47,7 @@ export class DeploymentWorkflow extends Component {
         });
 
         deployWorkflow.addJob("deploy", {
+            if: previewCondition(project),
             runsOn: ["ubuntu-latest"],
             permissions: {
                 contents: JobPermission.READ,
@@ -133,6 +159,7 @@ export class DestroyWorkflow extends Component {
         });
 
         destroyWorkflow.addJob("destroy", {
+            if: previewCondition(project),
             runsOn: ["ubuntu-latest"],
             permissions: {
                 contents: JobPermission.READ,

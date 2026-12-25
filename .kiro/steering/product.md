@@ -4,7 +4,7 @@ This is a CDK application that demonstrates pull request preview environments us
 
 ## Core Functionality
 
-- Automatically deploys a preview environment for each pull request
+- Automatically deploys a preview environment for each pull request, except the nightly dependency upgrade PR (branch `github-actions/upgrade`), where deploy and destroy are skipped
 - Destroys the environment when the PR is closed or merged
 - Uses ECS with Application Load Balancer for hosting containerized applications
 - Integrates with GitHub Deployments API for tracking deployment status

@@ -38,6 +38,10 @@
       "type": "build"
     },
     {
+      "name": "yaml",
+      "type": "build"
+    },
+    {
       "name": "@vitest/coverage-v8",
       "version": "^5",
       "type": "devenv"

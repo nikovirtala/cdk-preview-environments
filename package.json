@@ -45,7 +45,8 @@
     "esbuild": "^0.28.2",
     "projen": "^0.105.46",
     "typescript": "6.0.3",
-    "vitest": "^5"
+    "vitest": "^5",
+    "yaml": "^2.9.1"
   },
   "dependencies": {
     "@aws-cdk-containers/ecs-service-extensions": "^2",

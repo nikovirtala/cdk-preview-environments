@@ -7,7 +7,7 @@ const project = new AwsCdkTypeScriptAppProject({
     cdkVersion: "2.173.4",
     defaultReleaseBranch: "main",
     deps: ["@aws-cdk-containers/ecs-service-extensions@^2"],
-    devDeps: ["@nikovirtala/projen-constructs"],
+    devDeps: ["@nikovirtala/projen-constructs", "yaml"],
     license: "MIT",
     licensed: true,
     name: "cdk-preview-environments",

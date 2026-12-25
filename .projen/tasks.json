@@ -307,7 +307,7 @@
             "--peer",
             "--no-deprecated",
             "--dep=dev,prod,peer,optional",
-            "--filter=@nikovirtala/projen-constructs,esbuild,projen"
+            "--filter=@nikovirtala/projen-constructs,esbuild,projen,yaml"
           ]
         },
         {
@@ -325,6 +325,7 @@
             "projen",
             "typescript",
             "vitest",
+            "yaml",
             "@vitest/coverage-v8",
             "@aws-cdk-containers/ecs-service-extensions",
             "aws-cdk-lib",
