@@ -8,6 +8,7 @@
 /.github/workflows/destroy.yml linguist-generated
 /.github/workflows/lint.yml linguist-generated
 /.github/workflows/pull-request-lint.yml linguist-generated
+/.github/workflows/self-mutation.yml linguist-generated
 /.github/workflows/upgrade.yml linguist-generated
 /.gitignore linguist-generated
 /.mergify.yml linguist-generated
