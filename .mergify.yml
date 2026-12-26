@@ -22,3 +22,5 @@ pull_request_rules:
       - check-success=build
 merge_queue:
   max_parallel_checks: 1
+merge_protections_settings:
+  auto_merge_conditions: true
