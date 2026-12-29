@@ -38,12 +38,12 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5",
-    "@nikovirtala/projen-constructs": "^0.5.26",
+    "@nikovirtala/projen-constructs": "^0.5.27",
     "@types/node": "^26",
     "@vitest/coverage-v8": "^5",
     "aws-cdk": "^2",
     "esbuild": "^0.28.2",
-    "projen": "^0.105.47",
+    "projen": "^0.105.48",
     "typescript": "6.0.3",
     "vitest": "^5",
     "yaml": "^2.9.1"
