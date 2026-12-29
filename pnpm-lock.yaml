@@ -10,10 +10,10 @@ importers:
     dependencies:
       '@aws-cdk-containers/ecs-service-extensions':
         specifier: ^2
-        version: 2.0.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
+        version: 2.0.0(aws-cdk-lib@2.280.0(constructs@10.8.1))(constructs@10.8.1)
       aws-cdk-lib:
         specifier: ^2.173.4
-        version: 2.279.0(constructs@10.8.1)
+        version: 2.280.0(constructs@10.8.1)
       constructs:
         specifier: ^10.8.1
         version: 10.8.1
@@ -22,8 +22,8 @@ importers:
         specifier: ^2.5
         version: 2.6.12
       '@nikovirtala/projen-constructs':
-        specifier: ^0.5.26
-        version: 0.5.26(@mrgrain/cdk-esbuild@5.10.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1))(constructs@10.8.1)(projen@0.105.47(constructs@10.8.1))
+        specifier: ^0.5.27
+        version: 0.5.27(@mrgrain/cdk-esbuild@5.10.0(aws-cdk-lib@2.280.0(constructs@10.8.1))(constructs@10.8.1))(constructs@10.8.1)(projen@0.105.48(constructs@10.8.1))
       '@types/node':
         specifier: ^26
         version: 26.6.12
@@ -37,8 +37,8 @@ importers:
         specifier: ^0.28.2
         version: 0.28.2
       projen:
-        specifier: ^0.105.47
-        version: 0.105.47(constructs@10.8.1)
+        specifier: ^0.105.48
+        version: 0.105.48(constructs@10.8.1)
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -64,9 +64,9 @@ packages:
   '@aws-cdk/asset-node-proxy-agent-v6@2.1.3':
     resolution: {integrity: sha512-98We1QWfin9vtuuQtNFhIIAEWb8CreyYTAP0Vn8HqSBoNiFJM9nZgifJeQawT9Wq0NX1HCNFlxCyTccIrK1PSA==}
 
-  '@aws-cdk/cloud-assembly-schema@55.7.0':
-    resolution: {integrity: sha512-sgGkFDggs9mKQgUrpnMgCDq/suZ6mVpT1925rpemR1M8wempVtVtbT6WeEWsS15jZoxKY9a9xqSQbyG+BdT5aA==}
-    engines: {node: '>= 18.0.0'}
+  '@aws-cdk/cloud-assembly-schema@56.3.0':
+    resolution: {integrity: sha512-iHnNF1e3RYCkGRoxyaTtiWf93YZpICgOikOMQqqHrqgDVdL8G75Fne//U0wiqC32lxUxCmyyDSXWAycb2FtnGg==}
+    engines: {node: '>= 22.0.0'}
     bundledDependencies:
       - jsonschema
       - semver
@@ -333,13 +333,13 @@ packages:
       aws-cdk-lib: ^2.51.0
       constructs: ^10.5.0
 
-  '@nikovirtala/projen-constructs@0.5.26':
-    resolution: {integrity: sha512-ci7PtwfL1f4rNSP4eb+JHMF5yQBvaR+o3zK4lzSzaqAcZWKrlgR3WhCfWlG5/DcACwTlywFOnZel6jNcHBM/LQ==}
+  '@nikovirtala/projen-constructs@0.5.27':
+    resolution: {integrity: sha512-B6X2huQJGCgKo/mBqh1YSuKdHXoRWYXYZecnxpz1BtzFGE0KyWWHstlzO+YrfNnHyBdcPJ0vSFqcTTd0y8AE2A==}
     engines: {node: '>= 26.13.1'}
     peerDependencies:
       '@mrgrain/cdk-esbuild': ^5.10.0
       constructs: ^10.8.1
-      projen: ^0.105.46
+      projen: ^0.105.47
     bundledDependencies:
       - '@mrgrain/jsii-struct-builder'
       - case
@@ -496,8 +496,8 @@ packages:
   ast-v8-to-istanbul@1.1.1:
     resolution: {integrity: sha512-QmzOa8xpnVjk2botMMjRTxzL7EpsIvZ7sViopWNNJRDrBD5M+ayjPn7zkqwlY5YF7Wrn1nBHZIhZh2AaeEPeXg==}
 
-  aws-cdk-lib@2.279.0:
-    resolution: {integrity: sha512-beYzen9rzw7GAtLypYJAC3jEGlH9jLtI0bx/dHt2EP74nZhvd3dJGSsUGSfxYRPzMo1ZngxMQKQEd/7/opUDNg==}
+  aws-cdk-lib@2.280.0:
+    resolution: {integrity: sha512-FYwqoJNjjRm3s9NWFauF0AtbDKzhR540waQCAP7V8nxIsKeVIOZt8DY0bNbIlysqVoJTZON/VKzLjeIkkzDaVg==}
     engines: {node: '>= 20.0.0'}
     peerDependencies:
       constructs: ^10.5.0
@@ -663,8 +663,8 @@ packages:
     resolution: {integrity: sha512-LJlKCCAUFKOuZxipUdYw1NzIITEsPcgyOG9LkvRJvuKj/bRzbuRY0ARXvL0pWGpsZvn8jku+LMep2eU0seHp8g==}
     engines: {node: ^10 || ^12 || >=14}
 
-  projen@0.105.47:
-    resolution: {integrity: sha512-ECqMcnhjOvYIwRrsaBTMxwrEMbN9XugtNpoc4foKkO+iwptwtKuwf1SmsKKZgOLUpz0C8c8WUmcNTe0pJostUw==}
+  projen@0.105.48:
+    resolution: {integrity: sha512-7odYd7xz4E31/GoQM5ohYsOXEN0qZSBhvj1hWD94hWXbVLzgpVHxO3mnNhDjQg6Z/3xtWnm84Uu+4i4jcTefIg==}
     engines: {node: '>= 22.13.0'}
     hasBin: true
     peerDependencies:
@@ -818,16 +818,16 @@ packages:
 
 snapshots:
 
-  '@aws-cdk-containers/ecs-service-extensions@2.0.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)':
+  '@aws-cdk-containers/ecs-service-extensions@2.0.0(aws-cdk-lib@2.280.0(constructs@10.8.1))(constructs@10.8.1)':
     dependencies:
-      aws-cdk-lib: 2.279.0(constructs@10.8.1)
+      aws-cdk-lib: 2.280.0(constructs@10.8.1)
       constructs: 10.8.1
 
   '@aws-cdk/asset-awscli-v1@2.2.298': {}
 
   '@aws-cdk/asset-node-proxy-agent-v6@2.1.3': {}
 
-  '@aws-cdk/cloud-assembly-schema@55.7.0': {}
+  '@aws-cdk/cloud-assembly-schema@56.3.0': {}
 
   '@babel/helper-string-parser@7.29.11': {}
 
@@ -974,18 +974,18 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@mrgrain/cdk-esbuild@5.10.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)':
+  '@mrgrain/cdk-esbuild@5.10.0(aws-cdk-lib@2.280.0(constructs@10.8.1))(constructs@10.8.1)':
     dependencies:
-      aws-cdk-lib: 2.279.0(constructs@10.8.1)
+      aws-cdk-lib: 2.280.0(constructs@10.8.1)
       constructs: 10.8.1
     optionalDependencies:
       esbuild: 0.28.2
 
-  '@nikovirtala/projen-constructs@0.5.26(@mrgrain/cdk-esbuild@5.10.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1))(constructs@10.8.1)(projen@0.105.47(constructs@10.8.1))':
+  '@nikovirtala/projen-constructs@0.5.27(@mrgrain/cdk-esbuild@5.10.0(aws-cdk-lib@2.280.0(constructs@10.8.1))(constructs@10.8.1))(constructs@10.8.1)(projen@0.105.48(constructs@10.8.1))':
     dependencies:
-      '@mrgrain/cdk-esbuild': 5.10.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
+      '@mrgrain/cdk-esbuild': 5.10.0(aws-cdk-lib@2.280.0(constructs@10.8.1))(constructs@10.8.1)
       constructs: 10.8.1
-      projen: 0.105.47(constructs@10.8.1)
+      projen: 0.105.48(constructs@10.8.1)
 
   '@oxc-project/types@0.156.0': {}
 
@@ -1086,11 +1086,11 @@ snapshots:
       estree-walker: 3.0.3
       js-tokens: 10.0.3
 
-  aws-cdk-lib@2.279.0(constructs@10.8.1):
+  aws-cdk-lib@2.280.0(constructs@10.8.1):
     dependencies:
       '@aws-cdk/asset-awscli-v1': 2.2.298
       '@aws-cdk/asset-node-proxy-agent-v6': 2.1.3
-      '@aws-cdk/cloud-assembly-schema': 55.7.0
+      '@aws-cdk/cloud-assembly-schema': 56.3.0
       constructs: 10.8.1
 
   aws-cdk@2.1152.0: {}
@@ -1220,7 +1220,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.2
 
-  projen@0.105.47(constructs@10.8.1):
+  projen@0.105.48(constructs@10.8.1):
     dependencies:
       constructs: 10.8.1
 
